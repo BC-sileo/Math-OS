@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>SIN vs ABS | Math-OS</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./battle.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brand-mark">M</span><span>Math-OS</span></a>
+  <a class="back" href="./">← Math-OS</a>
+</header>
+<main class="battle-shell">
+  <div class="crumb">Math-OS <span>/</span> BATTLE <span>/</span> SIN vs ABS</div>
+  <p class="eyebrow">MATHEMATICAL BATTLEFIELD · PROTOTYPE 0.2</p>
+  <h1>グラフそのものが、<br>戦場になる。</h1>
+  <p class="battle-lead">SINが波を描き、ABSが負の部分を折り返す。<br>二つの数学的操作が、同じ座標平面でぶつかる。</p>
+
+  <section class="battle-card">
+    <div class="combatants">
+      <div class="combatant sin-side">
+        <div class="fighter-symbol sin-symbol">∿</div>
+        <div class="fighter-info"><b>SIN</b><small>正弦関数</small><div class="hp-track"><span id="sin-hp"></span></div><small id="sin-hp-label">100 / 100 HP</small></div>
+      </div>
+      <div class="versus">VS</div>
+      <div class="combatant abs-side">
+        <div class="fighter-symbol abs-symbol">|x|</div>
+        <div class="fighter-info"><b>ABS</b><small>絶対値</small><div class="hp-track"><span id="abs-hp"></span></div><small id="abs-hp-label">100 / 100 HP</small></div>
+      </div>
+    </div>
+
+    <div class="field-heading">
+      <div><span class="field-kicker">BATTLE FIELD</span><b>関数のグラフ</b></div>
+      <span id="field-mode" class="mode-chip">初期状態</span>
+    </div>
+    <div class="graph-wrap">
+      <svg id="battle-graph" viewBox="0 0 760 350" role="img" aria-label="正弦関数のグラフと、絶対値によって負の部分をx軸対称に折り返したグラフ">
+        <defs>
+          <linearGradient id="sinStroke" x1="0" x2="1"><stop offset="0" stop-color="#3a9fc9"/><stop offset=".5" stop-color="#8ce6ff"/><stop offset="1" stop-color="#3a9fc9"/></linearGradient>
+          <linearGradient id="absStroke" x1="0" x2="1"><stop offset="0" stop-color="#d98c39"/><stop offset=".5" stop-color="#ffe0a0"/><stop offset="1" stop-color="#d98c39"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g id="grid-lines"></g>
+        <g id="axis-labels"></g>
+        <path id="sin-curve" class="sin-curve" d=""></path>
+        <g id="reflection-lines"></g>
+        <path id="abs-curve" class="abs-curve" d=""></path>
+        <circle id="wave-pulse" r="7" class="wave-pulse" cx="0" cy="0" opacity="0"></circle>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="legend-sin"></i> y = sin x</span><span><i class="legend-abs"></i> y = |sin x|</span><small>x軸の目盛りはラジアン</small></div>
+
+    <div class="battle-caption" id="battle-caption">戦闘開始を待っています。グラフ上で何が起こるか観察しよう。</div>
+    <div class="battle-controls">
+      <button class="primary" id="start">▶ 自動バトル</button>
+      <button id="step">1ターン進める</button>
+      <button id="pause" disabled>一時停止</button>
+      <button id="reset">リセット</button>
+    </div>
+    <div class="battle-state" id="battle-state">READY</div>
+  </section>
+
+  <div class="battle-columns">
+    <section class="info-card">
+      <p class="eyebrow">AI DECISION</p><h2>AIの判断</h2>
+      <div id="decision" class="decision-empty">バトルを開始すると、候補と選択理由が表示されます。</div>
+      <div id="math-explain" class="math-explain">数学表示：待機中</div>
+    </section>
+    <section class="info-card">
+      <p class="eyebrow">BATTLE LOG</p><h2>戦闘ログ</h2>
+      <div id="battle-log" class="battle-log"><p>戦闘開始を待っています。</p></div>
+      <div id="winner" class="winner" aria-live="polite"></div>
+    </section>
+  </div>
+  <p class="design-note">数学上の操作（グラフの変換）と、ゲーム上の効果（HPダメージ）は別々に表示しています。ダメージ値は試作用のゲーム設定です。</p>
+  <footer><a href="./">← Math-OS ホームへ</a><span>Math-OS · Graph Battle</span></footer>
+</main>
+<script src="./battle.js"></script>
+</body>
+</html>
